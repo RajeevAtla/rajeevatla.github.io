@@ -30,10 +30,12 @@
 	let pending = $state<AbortController>();
 	let palette = $state(0);
 	let returning = $state(false);
+	let hydrated = $state(false);
 
 	onMount(() => {
 		conversation = readConversation();
 		returning = Boolean(conversation);
+		hydrated = true;
 		void submit(overviewPrompt, true);
 		return () => pending?.abort();
 	});
@@ -123,18 +125,22 @@
 					bind:value={input}
 					maxlength={promptLimit}
 				/>
-				<button class="submit" type="submit" disabled={!input.trim()}>Ask</button>
+				<button class="submit" type="submit" disabled={!hydrated || !input.trim()}
+					>Ask</button
+				>
 			</div>
 		</form>
 		<div class="examples" aria-label="Example prompts">
 			{#each samplePrompts as example (example.label)}
-				<button type="button" onclick={() => void submit(example.prompt)}
-					>{example.label}</button
+				<button
+					type="button"
+					disabled={!hydrated}
+					onclick={() => void submit(example.prompt)}>{example.label}</button
 				>
 			{/each}
 		</div>
 		<div class="conversation-controls">
-			<button type="button" onclick={clearChat}>Clear chat</button>
+			<button type="button" disabled={!hydrated} onclick={clearChat}>Clear chat</button>
 			{#if returning}<span>Continuing your previous chat</span>{/if}
 		</div>
 		<p class="portfolio-status" role="status">{status}</p>
