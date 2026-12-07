@@ -1,10 +1,7 @@
 # Personal Website
 
-[![Biome](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/biome.yml/badge.svg)](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/biome.yml)
+[![Checks](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/checks.yml/badge.svg)](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/checks.yml)
 [![Build and deploy](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/build.yml/badge.svg)](https://github.com/RajeevAtla/rajeevatla.github.io/actions/workflows/build.yml)
-[![Formatted with Biome](https://img.shields.io/badge/Formatted_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev/)
-[![Linted with Biome](https://img.shields.io/badge/Linted_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
-[![Checked with Biome](https://img.shields.io/badge/Checked_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
 
 Personal portfolio built with SvelteKit 3, Svelte 5, TypeScript 6, Tailwind CSS 4, and daisyUI 5. The homepage is prerendered with `@sveltejs/adapter-static` and deployed to GitHub Pages.
 
@@ -51,12 +48,15 @@ Visit the printed localhost URL to view the site. Edits to Svelte components, Ta
 
 - `bun run dev` - Start the Vite/SvelteKit development server
 - `bun run check` - Synchronize SvelteKit types and run `svelte-check`
-- `bun run biome:check` - Check formatting and lint rules
-- `bun run biome:format` - Format the repository
+- `bun run lint` - Run Oxlint with the tsrs type-aware backend
+- `bun run format:check` - Check formatting with Oxfmt
+- `bun run format` - Format the app and config files with Oxfmt
 - `bun run build` - Produce a prerendered static build in `build/`
 - `bun run preview` - Preview the production build locally
 
-Run `bun run check`, `bun run biome:check`, and `bun run build` before merging.
+Run `bun run lint`, `bun run format:check`, `bun run check`, and `bun run build` before merging.
+
+Oxlint checks JavaScript and TypeScript, including Svelte script blocks. Oxfmt formats Svelte components, CSS, and HTML. The separate `svelte-check` step covers Svelte markup diagnostics.
 
 ## Deployment
 

@@ -9,14 +9,15 @@ This repo is a SvelteKit 3 app built on Vite. Source code lives in `src/`, with 
 - `bun run build`: create a production build in `build/`.
 - `bun run preview`: serve the production build locally.
 - `bun run check`: synchronize SvelteKit types and run `svelte-check` against `tsconfig.json`.
-- `bun run biome:check`: run Biome checks on the app and config files.
-- `bun run biome:format`: format the repository with Biome.
+- `bun run lint`: run Oxlint with the tsrs type-aware backend on the app and config files.
+- `bun run format:check`: check formatting with Oxfmt.
+- `bun run format`: apply Oxfmt formatting to the app and config files.
 
 ## Coding Style & Naming Conventions
-Use TypeScript and Svelte with 4-space indentation where existing files already use it. Prefer relative imports inside `src/` unless a local alias already exists. Use PascalCase for Svelte components, camelCase for functions and variables, and SvelteKit's `+page.svelte`/`+layout.svelte` routing conventions. Keep edits consistent with Biome formatting.
+Use TypeScript and Svelte with tab indentation as configured in Oxfmt. Prefer relative imports inside `src/` unless a local alias already exists. Use PascalCase for Svelte components, camelCase for functions and variables, and SvelteKit's `+page.svelte`/`+layout.svelte` routing conventions.
 
 ## Testing Guidelines
-There is no dedicated unit test suite yet. Treat `bun run check` and `bun run biome:check` as the required validation before merging changes. When UI behavior changes, build with `bun run build` and verify the generated output in `build/`. Add targeted tests only if the repo grows a test harness.
+There is no dedicated unit test suite yet. Run `bun run lint`, `bun run format:check`, and `bun run check` before merging changes. When UI behavior changes, build with `bun run build` and verify the generated output in `build/`. Add targeted tests only if the repo grows a test harness.
 
 ## Commit & Pull Request Guidelines
 Recent history uses short, imperative commit messages such as `fix button` and `update deps`. Keep commits similarly concise and focused. Pull requests should summarize the user-visible change, note any configuration or asset moves, and include screenshots for UI updates when relevant.
