@@ -1,3 +1,72 @@
+@font-face {
+	font-family: "Barlow";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-400-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Barlow";
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-400-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Barlow";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-600-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Barlow";
+	font-weight: 600;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-600-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+	font-family: "Barlow";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-700-latin-ext.woff2") format("woff2");
+	unicode-range:
+		U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+		U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113,
+		U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+	font-family: "Barlow";
+	font-weight: 700;
+	font-style: normal;
+	font-display: swap;
+	src: url("/fonts/Barlow/barlow-700-latin.woff2") format("woff2");
+	unicode-range:
+		U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+		U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 .portfolio {
 	color-scheme: light;
 	--paper: #eceef3;
@@ -7,6 +76,7 @@
 	--rule: #7a8293;
 	--placeholder: #495467;
 	--submit-ink: white;
+	--divider: color-mix(in srgb, var(--ink) 23%, transparent);
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr) auto;
 	height: 100dvh;
@@ -14,7 +84,8 @@
 	background: var(--paper);
 	color: var(--ink);
 	font:
-		400 0.875rem/1.55 system-ui,
+		400 0.925rem/1.5 "Barlow",
+		system-ui,
 		sans-serif;
 	transition:
 		background-color 0.24s ease,
@@ -62,7 +133,7 @@
 }
 .portfolio :is(h1, h2, h3) {
 	font: inherit;
-	font-weight: 650;
+	font-weight: 600;
 	line-height: 1.12;
 }
 .portfolio a,
@@ -90,6 +161,7 @@
 }
 .portfolio-header h1 {
 	font-size: 1rem;
+	font-weight: 700;
 }
 .portfolio-header a,
 .source-links a {
@@ -147,6 +219,7 @@
 	background: var(--accent);
 	border-color: var(--accent);
 	color: var(--submit-ink);
+	font-weight: 600;
 }
 .portfolio .submit:disabled {
 	opacity: 0.65;
@@ -161,6 +234,16 @@
 }
 .examples button {
 	flex: none;
+	border-color: transparent;
+	background: transparent;
+	padding-inline: 0.4rem;
+	text-decoration: underline;
+	text-decoration-color: var(--rule);
+	text-underline-offset: 0.2em;
+}
+.portfolio .examples button:hover {
+	border-color: transparent;
+	text-decoration-color: currentColor;
 }
 .examples button,
 .conversation-controls {
@@ -183,36 +266,43 @@
 	position: absolute;
 }
 .portfolio-section {
-	padding: 1.3rem 0;
-	border-top: 1px solid var(--rule);
+	padding: 1.4rem 0;
+	border-top: 1px solid var(--divider);
 }
 .portfolio-section h2 {
 	font-size: 1.4rem;
 	margin-bottom: 0.55rem;
 }
 .profile h2 {
-	font-size: clamp(1.9rem, 6.5vw, 4rem);
-	letter-spacing: -0.035em;
-	max-width: 17ch;
+	font-size: clamp(2rem, 5.2vw, 3.3rem);
+	font-weight: 700;
+	letter-spacing: -0.025em;
+	max-width: 21ch;
+	text-wrap: balance;
 }
 .portfolio-section p {
 	max-width: 68ch;
 }
-.portfolio-section details,
-.skill-groups article {
-	padding: 0.7rem 0.8rem;
-	margin-top: 0.55rem;
-	border-radius: 0.65rem;
-	background: var(--panel);
-	transition: background-color 0.24s ease;
+.portfolio-section :is(details, .skill-groups article) {
+	border-top: 1px solid var(--divider);
+	padding-block: 0.65rem;
+}
+.portfolio-section details:first-of-type {
+	margin-top: 0.65rem;
 }
 .portfolio-section summary {
 	cursor: pointer;
-	padding: 0.2rem 0;
+	min-height: 2.2rem;
+	font-weight: 600;
+}
+.portfolio-section summary:hover {
+	color: var(--accent);
 }
 .portfolio-section summary small {
 	display: block;
 	margin-top: 0.2rem;
+	font-variant-numeric: tabular-nums;
+	font-weight: 400;
 }
 .portfolio-section details p {
 	margin-top: 0.5rem;
@@ -224,12 +314,17 @@
 	gap: 0.5rem;
 }
 .skill-groups {
-	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-	gap: 0.55rem;
+	margin-top: 0.65rem;
 }
 .skill-groups h3 {
-	margin-bottom: 0.25rem;
+	line-height: inherit;
+}
+@media (min-width: 42rem) {
+	.skill-groups article {
+		display: grid;
+		grid-template-columns: 10rem minmax(0, 1fr);
+		gap: 1rem;
+	}
 }
 .source-links {
 	margin-top: 0.5rem;
