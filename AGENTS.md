@@ -20,6 +20,8 @@ Use TypeScript and Svelte with tab indentation as configured in Oxfmt. Prefer re
 There is no dedicated unit test suite yet. Run `bun run lint`, `bun run format:check`, and `bun run check` before merging changes. When UI behavior changes, build with `bun run build` and verify the generated output in `build/`. Add targeted tests only if the repo grows a test harness.
 
 ## Commit & Pull Request Guidelines
+Commit and push completed, verified changes to the current branch by default unless the user asks to keep them local. Stage only files relevant to the task and use a normal push.
+
 Recent history uses short, imperative commit messages such as `fix button` and `update deps`. Keep commits similarly concise and focused. Pull requests should summarize the user-visible change, note any configuration or asset moves, and include screenshots for UI updates when relevant.
 
 ## Asset Handling
