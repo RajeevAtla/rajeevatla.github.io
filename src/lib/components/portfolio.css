@@ -5,8 +5,12 @@
 	--ink: #192133;
 	--accent: #214b81;
 	--rule: #7a8293;
-	min-height: 100svh;
-	padding: 0 max(1.25rem, calc((100% - 52rem) / 2)) 4rem;
+	--placeholder: #495467;
+	--submit-ink: white;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
+	height: 100dvh;
+	padding-inline: max(1rem, calc((100% - 52rem) / 2));
 	background: var(--paper);
 	color: var(--ink);
 	font:
@@ -31,6 +35,31 @@
 	--panel: #fffbf5;
 	--accent: #7a4220;
 }
+:root[data-theme="rajevdark"] .portfolio {
+	color-scheme: dark;
+	--paper: #171e2a;
+	--panel: #232d3c;
+	--ink: #eef2fa;
+	--accent: #a8cbff;
+	--rule: #78869a;
+	--placeholder: #bbc8d9;
+	--submit-ink: #121c2a;
+}
+:root[data-theme="rajevdark"] .portfolio[data-palette="1"] {
+	--paper: #172521;
+	--panel: #23352e;
+	--accent: #a5ddc1;
+}
+:root[data-theme="rajevdark"] .portfolio[data-palette="2"] {
+	--paper: #241d2d;
+	--panel: #332941;
+	--accent: #e0b9f2;
+}
+:root[data-theme="rajevdark"] .portfolio[data-palette="3"] {
+	--paper: #2a211b;
+	--panel: #382b22;
+	--accent: #f6c498;
+}
 .portfolio :is(h1, h2, h3) {
 	font: inherit;
 	font-weight: 650;
@@ -40,7 +69,7 @@
 .portfolio a:hover {
 	color: var(--accent);
 }
-.portfolio :is(a, button, input, select, summary):focus-visible {
+.portfolio :is(a, button, input, select, summary, [tabindex]):focus-visible {
 	outline: 2px solid var(--accent);
 	outline-offset: 3px;
 }
@@ -56,7 +85,7 @@
 }
 .portfolio-header {
 	justify-content: space-between;
-	padding: 1.25rem 0;
+	padding: 0.5rem 0;
 	border-bottom: 1px solid var(--rule);
 }
 .portfolio-header h1 {
@@ -67,13 +96,24 @@
 	text-transform: capitalize;
 }
 .composer {
-	padding: clamp(1.6rem, 5vw, 3.25rem) 0 0;
+	min-width: 0;
+	border-top: 1px solid var(--rule);
+	padding: 0.55rem 0 max(0.35rem, env(safe-area-inset-bottom));
 }
 .composer form label {
 	display: block;
-	margin-bottom: 0.65rem;
+	margin-bottom: 0.3rem;
 	font-weight: 650;
-	font-size: 1.15rem;
+	font-size: 0.8rem;
+}
+.portfolio-results {
+	min-width: 0;
+	overflow: auto;
+	overscroll-behavior-y: contain;
+	padding-inline: 0.2rem;
+}
+.portfolio-results > :first-child {
+	border-top: 0;
 }
 .prompt-row {
 	display: flex;
@@ -93,7 +133,7 @@
 	min-width: 0;
 }
 .portfolio input::placeholder {
-	color: #495467;
+	color: var(--placeholder);
 }
 .portfolio button {
 	cursor: pointer;
@@ -106,22 +146,28 @@
 .portfolio .submit:hover {
 	background: var(--accent);
 	border-color: var(--accent);
-	color: white;
+	color: var(--submit-ink);
 }
 .portfolio .submit:disabled {
 	opacity: 0.65;
 	cursor: default;
 }
 .examples {
+	flex-wrap: nowrap;
 	gap: 0.4rem;
-	margin-top: 0.75rem;
+	overflow-x: auto;
+	margin: 0.2rem -0.2rem 0;
+	padding: 0.2rem;
+}
+.examples button {
+	flex: none;
 }
 .examples button,
 .conversation-controls {
 	font-size: 0.75rem;
 }
 .conversation-controls {
-	margin-top: 0.4rem;
+	column-gap: 0.75rem;
 }
 .conversation-controls button {
 	border-color: transparent;
@@ -131,8 +177,10 @@
 	text-underline-offset: 0.2em;
 }
 .portfolio-status {
-	min-height: 1.55em;
-	margin-bottom: 0.5rem;
+	flex: 1 1 12rem;
+}
+.portfolio-status:empty {
+	position: absolute;
 }
 .portfolio-section {
 	padding: 1.3rem 0;

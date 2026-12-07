@@ -2,6 +2,7 @@
 	import { onMount } from "svelte";
 	import "../lib/components/portfolio.css";
 	import PortfolioResult from "../lib/components/PortfolioResult.svelte";
+	import ThemeToggle from "../lib/components/ThemeToggle.svelte";
 	import { siteConfig } from "../lib/config/site";
 	import cachedOverview from "../lib/data/cached-overview.json";
 	import {
@@ -31,6 +32,7 @@
 	let palette = $state(0);
 	let returning = $state(false);
 	let hydrated = $state(false);
+	let results: HTMLDivElement;
 
 	onMount(() => {
 		conversation = readConversation();
@@ -65,6 +67,7 @@
 				return;
 			}
 			view = next;
+			results.scrollTop = 0;
 			if (automatic) {
 				overview = next;
 			} else {
@@ -95,6 +98,7 @@
 		returning = false;
 		input = "";
 		view = overview;
+		results.scrollTop = 0;
 		palette = 0;
 		status = "Chat cleared.";
 	}
@@ -107,8 +111,23 @@
 			{#each siteConfig.socials as social (social.href)}
 				<a href={social.href}>{social.title}</a>
 			{/each}
+			<ThemeToggle />
 		</nav>
 	</header>
+
+	<!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrollable results need a keyboard focus stop.) -->
+	<div
+		class="portfolio-results"
+		role="region"
+		aria-label="Portfolio view"
+		aria-busy={Boolean(pending)}
+		tabindex="0"
+		bind:this={results}
+	>
+		{#key view}
+			<PortfolioResult {view} />
+		{/key}
+	</div>
 
 	<section class="composer" aria-label="Explore Rajeev’s portfolio">
 		<form
@@ -121,7 +140,7 @@
 			<div class="prompt-row">
 				<input
 					id="portfolio-prompt"
-					placeholder="Ask about my work, education, or skills"
+					placeholder="Ask about my work"
 					bind:value={input}
 					maxlength={promptLimit}
 				/>
@@ -142,13 +161,7 @@
 		<div class="conversation-controls">
 			<button type="button" disabled={!hydrated} onclick={clearChat}>Clear chat</button>
 			{#if returning}<span>Continuing your previous chat</span>{/if}
+			<p class="portfolio-status" role="status">{status}</p>
 		</div>
-		<p class="portfolio-status" role="status">{status}</p>
 	</section>
-
-	<div class="portfolio-results" aria-label="Portfolio view" aria-busy={Boolean(pending)}>
-		{#key view}
-			<PortfolioResult {view} />
-		{/key}
-	</div>
 </div>
