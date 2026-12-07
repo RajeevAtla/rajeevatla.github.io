@@ -1,0 +1,5 @@
+{
+	"framework": null,
+	"buildCommand": null,
+	"functions": { "api/generate.ts": { "maxDuration": 30 } }
+}

@@ -1,4 +1,4 @@
-export const blockTypes = ["profile", "education", "skills", "contact"] as const;
+export const blockTypes = ["profile", "education", "skills", "projects", "contact"] as const;
 
 type BlockType = (typeof blockTypes)[number];
 

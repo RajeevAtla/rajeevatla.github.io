@@ -68,3 +68,10 @@ The `build/` output is published to GitHub Pages automatically on pushes to `mai
 The site is configured for hosting at the domain root, either as a GitHub Pages user site or on a custom domain. For a custom domain, configure the domain in GitHub Pages settings. If a `CNAME` file is needed, put it in `public/`.
 
 Validate fonts, favicon, navigation, and themes in the production preview. The page content is present in the generated HTML; JavaScript enables the theme toggle and client navigation.
+# Portfolio generation
+
+GitHub Pages serves the static SvelteKit site. The standalone Vercel endpoint at `https://rajeev-portfolio-api.vercel.app/api/generate` builds views using GPT-OSS 120B on Groq.
+
+The `rajeev-portfolio-api` Vercel project needs a server-side `GROQ_API_KEY` in each environment that should support generation. In a checkout linked to that project, run `./api/deploy.ps1 -Production` to deploy the endpoint and its approved portfolio data. GitHub Pages continues deploying through GitHub Actions.
+
+When portfolio facts or the view schema change, refresh `src/lib/data/cached-overview.json` with a validated response to the overview prompt. Keep the response free of visitor conversation data.
