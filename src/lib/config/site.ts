@@ -6,6 +6,7 @@ export type SocialLink = {
 export const siteConfig = {
 	title: "rajeev atla",
 	tagline: "AI/ML engineer",
+	summary: "i turn research ideas into production ML systems.",
 	description: "exploring large-scale AI systems, multimodal models, and intelligent tooling",
 	email: "rajeev@rajeevatla.com",
 	socials: <SocialLink[]>[

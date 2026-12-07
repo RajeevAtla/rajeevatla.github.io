@@ -1,14 +1,15 @@
 <script lang="ts">
 	import { PageSection, siteConfig, skills } from "../lib";
+	import { education } from "../lib/data/education";
 
-	const { title, tagline, description, socials } = siteConfig;
+	const { title, tagline, summary, description, socials } = siteConfig;
 </script>
 
 <section class="mx-auto w-full max-w-5xl px-4 py-16">
 	<div class="space-y-6">
 		<p class="text-s uppercase tracking-eyebrow text-primary">{tagline}</p>
 		<h1 class="font-serif text-3xl text-primary [overflow-wrap:anywhere] sm:text-5xl">
-			hi, I'm {title.split(" ")[0]}. i turn research ideas into production ML systems.
+			hi, I'm {title.split(" ")[0]}. {summary}
 		</h1>
 		<p class="max-w-2xl text-base text-base-content leading-relaxed">
 			{description}
@@ -26,32 +27,15 @@
 	</div>
 </section>
 
-<PageSection
-	eyebrow="Education"
-	title="Rutgers University"
-	description="Blending computer engineering, data science, and machine learning to build practical AI systems."
->
+<PageSection eyebrow="Education" title={education.school} description={education.description}>
 	<ul class="space-y-4 text-sm text-base-content">
-		<li class="rounded-xl border border-base-200 bg-base-100 p-4">
-			<p class="text-s uppercase tracking-caps text-primary">2025 - Present</p>
-			<p class="font-semibold text-base-content">
-				MS in Computer Engineering (Machine Learning specialization)
-			</p>
-			<p class="mt-2">
-				Coursework highlights include Reinforcement Learning, Multimodal AI, and High
-				Performance/Distributed Computing.
-			</p>
-		</li>
-		<li class="rounded-xl border border-base-200 bg-base-100 p-4">
-			<p class="text-s uppercase tracking-caps text-primary">2021 - 2025</p>
-			<p class="font-semibold text-base-content">
-				BS in Computer Science, Computer Engineering, and Data Science
-			</p>
-			<p class="mt-2">
-				Eleanor and Samuel Sneath Endowed Scholarship recipient; advanced study in AI,
-				Distributed Deep Learning, and Statistical Learning.
-			</p>
-		</li>
+		{#each education.degrees as degree (degree.id)}
+			<li class="rounded-xl border border-base-200 bg-base-100 p-4">
+				<p class="text-s uppercase tracking-caps text-primary">{degree.dates}</p>
+				<p class="font-semibold text-base-content">{degree.title}</p>
+				<p class="mt-2">{degree.description}</p>
+			</li>
+		{/each}
 	</ul>
 </PageSection>
 
