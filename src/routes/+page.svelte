@@ -32,24 +32,42 @@
 	let palette = $state(0);
 	let returning = $state(false);
 	let hydrated = $state(false);
+	let requestLabel = $state("");
+	let resultLabel = $state("");
+	let offerExamples = $state(false);
+	let cleared = $state<{ conversation: Conversation; returning: boolean; palette: number }>();
+	let undoTimer: ReturnType<typeof setTimeout> | undefined;
+	let morePrompts: HTMLDetailsElement;
+	let promptInput: HTMLInputElement;
 	let results: HTMLDivElement;
+	let savedPrompts = $derived(
+		conversation?.prompts.filter((prompt, index) => index !== 0 || prompt !== overviewPrompt) ??
+			[],
+	);
 
 	onMount(() => {
 		conversation = readConversation();
 		returning = Boolean(conversation);
 		hydrated = true;
 		void submit(overviewPrompt, true);
-		return () => pending?.abort();
+		return () => {
+			pending?.abort();
+			clearTimeout(undoTimer);
+		};
 	});
 
 	async function submit(raw: string, automatic = false) {
 		const prompt = raw.trim();
 		if (!prompt || prompt.length > promptLimit) return;
 		if (automatic && cached?.status === "ready") return;
+		clearTimeout(undoTimer);
+		cleared = undefined;
+		offerExamples = false;
 		pending?.abort();
 		const request = new AbortController();
 		pending = request;
-		status = automatic ? "" : "Updating the portfolio…";
+		requestLabel = automatic ? "" : prompt;
+		status = automatic ? "" : "Finding relevant portfolio details…";
 		if (!automatic) input = prompt;
 		const previous = automatic ? undefined : (conversation?.view ?? overview);
 		const prompts = automatic
@@ -59,11 +77,13 @@
 			const next = await generateView(endpoint, prompts, previous, request.signal);
 			if (request.signal.aborted) return;
 			if (next.status !== "ready") {
-				if (!automatic)
+				if (!automatic) {
+					offerExamples = true;
 					status =
 						next.status === "out-of-scope"
 							? "Try asking about Rajeev’s work, skills, or education."
 							: "The portfolio doesn’t have enough information to answer that yet.";
+				}
 				return;
 			}
 			view = next;
@@ -72,11 +92,12 @@
 				overview = next;
 			} else {
 				conversation = { prompts, view: next };
+				resultLabel = prompt;
 				saveConversation(conversation);
 				returning = false;
 				palette = (palette + 1 + Math.floor(Math.random() * 3)) % 4;
 				if (input === prompt) input = "";
-				status = "Portfolio updated.";
+				status = `Showing results for “${prompt}”.`;
 			}
 		} catch (error) {
 			if (!automatic && !request.signal.aborted) {
@@ -90,17 +111,53 @@
 		}
 	}
 
+	function cancelRequest() {
+		pending?.abort();
+		pending = undefined;
+		status = "Request canceled.";
+		promptInput.focus();
+	}
+
 	function clearChat() {
+		if (!conversation) return;
+		cleared = { conversation, returning, palette };
+		clearTimeout(undoTimer);
+		undoTimer = setTimeout(() => {
+			cleared = undefined;
+		}, 12_000);
 		pending?.abort();
 		pending = undefined;
 		saveConversation();
 		conversation = undefined;
 		returning = false;
+		resultLabel = "";
+		offerExamples = false;
 		input = "";
 		view = overview;
 		results.scrollTop = 0;
 		palette = 0;
 		status = "Chat cleared.";
+		promptInput.focus();
+	}
+
+	function undoClear() {
+		if (!cleared) return;
+		clearTimeout(undoTimer);
+		({ conversation, returning, palette } = cleared);
+		view = returning ? overview : conversation.view;
+		resultLabel = returning ? "" : (conversation.prompts.at(-1) ?? "");
+		saveConversation(conversation);
+		cleared = undefined;
+		status = "Chat restored.";
+		promptInput.focus();
+	}
+
+	function runExample(prompt: string) {
+		if (morePrompts.open) {
+			morePrompts.open = false;
+			promptInput.focus();
+		}
+		void submit(prompt);
 	}
 </script>
 
@@ -124,6 +181,22 @@
 		tabindex="0"
 		bind:this={results}
 	>
+		{#if resultLabel}<p class="result-request">
+				<strong>Results for</strong>
+				{resultLabel}
+			</p>{/if}
+		{#if savedPrompts.length}
+			<details class="prompt-history">
+				<summary
+					>{returning
+						? "Earlier chat will inform your next question"
+						: "Previous questions"}</summary
+				>
+				<ol>
+					{#each savedPrompts as prompt, index (index)}<li>{prompt}</li>{/each}
+				</ol>
+			</details>
+		{/if}
 		{#key view}
 			<PortfolioResult {view} />
 		{/key}
@@ -142,6 +215,7 @@
 					id="portfolio-prompt"
 					placeholder="Ask about my work"
 					bind:value={input}
+					bind:this={promptInput}
 					maxlength={promptLimit}
 				/>
 				<button class="submit" type="submit" disabled={!hydrated || !input.trim()}
@@ -150,18 +224,44 @@
 			</div>
 		</form>
 		<div class="examples" aria-label="Example prompts">
-			{#each samplePrompts as example (example.label)}
+			{#each samplePrompts.slice(0, 2) as example (example.label)}
 				<button
 					type="button"
 					disabled={!hydrated}
-					onclick={() => void submit(example.prompt)}>{example.label}</button
+					onclick={() => runExample(example.prompt)}>{example.label}</button
 				>
 			{/each}
+			<details class="more-prompts" bind:this={morePrompts}>
+				<summary>More prompts</summary>
+				<div>
+					{#each samplePrompts.slice(2) as example (example.label)}
+						<button
+							type="button"
+							disabled={!hydrated}
+							onclick={() => runExample(example.prompt)}>{example.label}</button
+						>
+					{/each}
+				</div>
+			</details>
 		</div>
 		<div class="conversation-controls">
-			<button type="button" disabled={!hydrated} onclick={clearChat}>Clear chat</button>
-			{#if returning}<span>Continuing your previous chat</span>{/if}
-			<p class="portfolio-status" role="status">{status}</p>
+			{#if pending && requestLabel}<button type="button" onclick={cancelRequest}
+					>Cancel</button
+				>{/if}
+			{#if conversation}<button type="button" onclick={clearChat}>Clear chat</button>{/if}
+			{#if cleared}<button type="button" onclick={undoClear}>Undo</button>{/if}
+			{#if offerExamples}<button
+					type="button"
+					onclick={() => runExample(samplePrompts[0].prompt)}
+					>Try a project overview</button
+				>{/if}
+			<p
+				class="portfolio-status"
+				class:sr-only={Boolean(resultLabel) && status.startsWith("Showing results for")}
+				role="status"
+			>
+				{status}
+			</p>
 		</div>
 	</section>
 </div>

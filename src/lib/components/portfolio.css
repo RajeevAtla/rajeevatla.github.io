@@ -159,6 +159,14 @@
 	padding: 0.5rem 0;
 	border-bottom: 1px solid var(--rule);
 }
+@media (max-width: 25rem) {
+	.portfolio-header {
+		row-gap: 0.25rem;
+	}
+	.portfolio-header nav {
+		column-gap: 0.4rem;
+	}
+}
 .portfolio-header h1 {
 	font-size: 1rem;
 	font-weight: 700;
@@ -168,6 +176,7 @@
 	text-transform: capitalize;
 }
 .composer {
+	position: relative;
 	min-width: 0;
 	border-top: 1px solid var(--rule);
 	padding: 0.55rem 0 max(0.35rem, env(safe-area-inset-bottom));
@@ -226,30 +235,40 @@
 	cursor: default;
 }
 .examples {
-	flex-wrap: nowrap;
 	gap: 0.4rem;
-	overflow-x: auto;
-	margin: 0.2rem -0.2rem 0;
-	padding: 0.2rem;
-}
-.examples button {
-	flex: none;
-	border-color: transparent;
-	background: transparent;
-	padding-inline: 0.4rem;
-	text-decoration: underline;
-	text-decoration-color: var(--rule);
-	text-underline-offset: 0.2em;
-}
-.portfolio .examples button:hover {
-	border-color: transparent;
-	text-decoration-color: currentColor;
+	margin-top: 0.4rem;
 }
 .examples button,
-.conversation-controls {
-	font-size: 0.75rem;
+.more-prompts summary {
+	font-size: max(14px, 0.75rem);
+}
+.more-prompts summary {
+	min-height: 44px;
+	align-content: center;
+	cursor: pointer;
+	padding-inline: 0.35rem;
+}
+.more-prompts > div {
+	position: absolute;
+	z-index: 1;
+	inset-block-end: calc(100% + 0.25rem);
+	inset-inline-start: 0;
+	display: grid;
+	width: max-content;
+	max-width: 70vw;
+	max-height: 45dvh;
+	overflow: auto;
+	padding: 0.25rem;
+	border: 1px solid var(--rule);
+	border-radius: 0.45rem;
+	background: var(--panel);
+}
+.more-prompts button {
+	border-color: transparent;
+	text-align: start;
 }
 .conversation-controls {
+	font-size: max(14px, 0.75rem);
 	column-gap: 0.75rem;
 }
 .conversation-controls button {
@@ -265,6 +284,24 @@
 .portfolio-status:empty {
 	position: absolute;
 }
+.result-request,
+.prompt-history {
+	padding-block: 0.6rem;
+	overflow-wrap: anywhere;
+}
+.prompt-history summary {
+	cursor: pointer;
+}
+.prompt-history ol {
+	padding-inline-start: 1.4rem;
+	list-style: decimal;
+}
+.project-entry p {
+	margin-block: 0.3rem;
+}
+.project-entry h3 {
+	font-size: 1rem;
+}
 .portfolio-section {
 	padding: 1.4rem 0;
 	border-top: 1px solid var(--divider);
@@ -274,7 +311,7 @@
 	margin-bottom: 0.55rem;
 }
 .profile h2 {
-	font-size: clamp(2rem, 5.2vw, 3.3rem);
+	font-size: clamp(1.85rem, 4.5vw, 2.8rem);
 	font-weight: 700;
 	letter-spacing: -0.025em;
 	max-width: 21ch;
