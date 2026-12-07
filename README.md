@@ -8,10 +8,9 @@ Personal portfolio built with SvelteKit 3, Svelte 5, TypeScript 6, Tailwind CSS 
 ## Features
 
 - Fully static build served via GitHub Pages using `@sveltejs/adapter-static`
-- A homepage with education and skills driven by structured data in `src/lib/data`
-- Global layout with a light/dark theme toggle that persists the user's preference
-- Reusable UI primitives (`SiteHeader`, `PageSection`, `SiteFooter`) for consistent styling
-- Tailwind v4 design tokens and gradients configured in `src/app.css`
+- A cached overview and prompt-driven views built from structured portfolio data
+- Sample prompts, saved conversation context, and a Clear chat control
+- Filterable skills, expandable details, and bounded palette changes
 
 ## Tech Stack
 
