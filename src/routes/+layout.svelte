@@ -1,6 +1,6 @@
 <script lang="ts">
 	import "../app.css";
-	import { SiteFooter, SiteHeader, siteConfig } from "../lib";
+	import { siteConfig } from "../lib/config/site";
 	import favicon from "../lib/assets/favicon.png";
 
 	let { children } = $props();
@@ -12,10 +12,6 @@
 	<link rel="icon" href={favicon} />
 </svelte:head>
 
-<div class="flex min-h-screen flex-col">
-	<SiteHeader />
-	<main class="flex-1">
-		{@render children()}
-	</main>
-	<SiteFooter />
-</div>
+<main>
+	{@render children()}
+</main>
