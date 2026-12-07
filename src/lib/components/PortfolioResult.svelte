@@ -52,11 +52,11 @@
 		<section class="portfolio-section">
 			<h2>Projects</h2>
 			{#each projects as project (project.id)}
-				<details>
-					<summary>{project.title}</summary>
+				<article class="project-entry">
+					<h3>{project.title}</h3>
 					<p>{project.description}</p>
-					<p><a href={project.url}>Source repository</a></p>
-				</details>
+					<a href={project.url}>Source repository</a>
+				</article>
 			{/each}
 		</section>
 	{:else if block === "contact"}

@@ -8,7 +8,7 @@ export type Conversation = { prompts: string[]; view: PortfolioView };
 
 export const fallbackOverview: PortfolioView = {
 	status: "ready",
-	blocks: ["profile", "education", "skills", "contact"],
+	blocks: ["profile", "projects", "education", "skills", "contact"],
 };
 
 export function readConversation(): Conversation | undefined {

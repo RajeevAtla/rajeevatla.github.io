@@ -1,4 +1,4 @@
 {
 	"status": "ready",
-	"blocks": ["profile", "education", "skills"]
+	"blocks": ["profile", "projects", "education", "skills", "contact"]
 }
