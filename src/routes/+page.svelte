@@ -1,59 +1,148 @@
 <script lang="ts">
-	import { PageSection, siteConfig, skills } from "../lib";
-	import { education } from "../lib/data/education";
+	import { onMount } from "svelte";
+	import "../lib/components/portfolio.css";
+	import PortfolioResult from "../lib/components/PortfolioResult.svelte";
+	import { siteConfig } from "../lib/config/site";
+	import cachedOverview from "../lib/data/cached-overview.json";
+	import {
+		fallbackOverview,
+		generateView,
+		historyLimit,
+		promptLimit,
+		readConversation,
+		saveConversation,
+		type Conversation,
+	} from "../lib/data/portfolio-session";
+	import {
+		overviewPrompt,
+		parsePortfolioView,
+		samplePrompts,
+		type PortfolioView,
+	} from "../lib/data/portfolio-view";
 
-	const { title, tagline, summary, description, socials } = siteConfig;
+	const endpoint = "https://rajeev-portfolio-api.vercel.app/api/generate";
+	const cached = parsePortfolioView(cachedOverview);
+	let overview = $state(cached ?? fallbackOverview);
+	let view = $state<PortfolioView>(cached ?? fallbackOverview);
+	let conversation = $state<Conversation>();
+	let input = $state("");
+	let status = $state("");
+	let pending = $state<AbortController>();
+	let palette = $state(0);
+	let returning = $state(false);
+
+	onMount(() => {
+		conversation = readConversation();
+		returning = Boolean(conversation);
+		void submit(overviewPrompt, true);
+		return () => pending?.abort();
+	});
+
+	async function submit(raw: string, automatic = false) {
+		const prompt = raw.trim();
+		if (!prompt || prompt.length > promptLimit) return;
+		if (automatic && cached?.status === "ready") return;
+		pending?.abort();
+		const request = new AbortController();
+		pending = request;
+		status = automatic ? "" : "Updating the portfolio…";
+		if (!automatic) input = prompt;
+		const previous = automatic ? undefined : (conversation?.view ?? overview);
+		const prompts = automatic
+			? [prompt]
+			: [...(conversation?.prompts ?? [overviewPrompt]), prompt].slice(-historyLimit);
+		try {
+			const next = await generateView(endpoint, prompts, previous, request.signal);
+			if (request.signal.aborted) return;
+			if (next.status !== "ready") {
+				if (!automatic)
+					status =
+						next.status === "out-of-scope"
+							? "Try asking about Rajeev’s work, skills, or education."
+							: "The portfolio doesn’t have enough information to answer that yet.";
+				return;
+			}
+			view = next;
+			if (automatic) {
+				overview = next;
+			} else {
+				conversation = { prompts, view: next };
+				saveConversation(conversation);
+				returning = false;
+				palette = (palette + 1 + Math.floor(Math.random() * 3)) % 4;
+				if (input === prompt) input = "";
+				status = "Portfolio updated.";
+			}
+		} catch (error) {
+			if (!automatic && !request.signal.aborted) {
+				status =
+					error instanceof Error && error.message.startsWith("Too many requests")
+						? error.message
+						: "Generation is unavailable right now. Try again shortly.";
+			}
+		} finally {
+			if (pending === request) pending = undefined;
+		}
+	}
+
+	function clearChat() {
+		pending?.abort();
+		pending = undefined;
+		saveConversation();
+		conversation = undefined;
+		returning = false;
+		input = "";
+		view = overview;
+		palette = 0;
+		status = "Chat cleared.";
+	}
 </script>
 
-<section class="mx-auto w-full max-w-5xl px-4 py-16">
-	<div class="space-y-6">
-		<p class="text-s uppercase tracking-eyebrow text-primary">{tagline}</p>
-		<h1 class="font-serif text-3xl text-primary [overflow-wrap:anywhere] sm:text-5xl">
-			hi, I'm {title.split(" ")[0]}. {summary}
-		</h1>
-		<p class="max-w-2xl text-base text-base-content leading-relaxed">
-			{description}
-		</p>
-		<div class="flex flex-wrap gap-3">
-			{#each socials as social}
-				<a
-					class="btn btn-outline btn-sm btn-primary min-h-[44px] min-w-[44px]"
-					href={social.href}
-					target="_blank"
-					rel="noopener">{social.title}</a
+<div class="portfolio" data-palette={palette}>
+	<header class="portfolio-header">
+		<h1>Rajeev Atla</h1>
+		<nav aria-label="External links">
+			{#each siteConfig.socials as social (social.href)}
+				<a href={social.href}>{social.title}</a>
+			{/each}
+		</nav>
+	</header>
+
+	<section class="composer" aria-label="Explore Rajeev’s portfolio">
+		<form
+			onsubmit={(event) => {
+				event.preventDefault();
+				void submit(input);
+			}}
+		>
+			<label for="portfolio-prompt">What would you like to know?</label>
+			<div class="prompt-row">
+				<input
+					id="portfolio-prompt"
+					placeholder="Ask about my work, education, or skills"
+					bind:value={input}
+					maxlength={promptLimit}
+				/>
+				<button class="submit" type="submit" disabled={!input.trim()}>Ask</button>
+			</div>
+		</form>
+		<div class="examples" aria-label="Example prompts">
+			{#each samplePrompts as example (example.label)}
+				<button type="button" onclick={() => void submit(example.prompt)}
+					>{example.label}</button
 				>
 			{/each}
 		</div>
-	</div>
-</section>
+		<div class="conversation-controls">
+			<button type="button" onclick={clearChat}>Clear chat</button>
+			{#if returning}<span>Continuing your previous chat</span>{/if}
+		</div>
+		<p class="portfolio-status" role="status">{status}</p>
+	</section>
 
-<PageSection eyebrow="Education" title={education.school} description={education.description}>
-	<ul class="space-y-4 text-sm text-base-content">
-		{#each education.degrees as degree (degree.id)}
-			<li class="rounded-xl border border-base-200 bg-base-100 p-4">
-				<p class="text-s uppercase tracking-caps text-primary">{degree.dates}</p>
-				<p class="font-semibold text-base-content">{degree.title}</p>
-				<p class="mt-2">{degree.description}</p>
-			</li>
-		{/each}
-	</ul>
-</PageSection>
-
-<PageSection
-	eyebrow="Toolkit"
-	title="Skills at a glance"
-	description="The languages, frameworks, and cloud platforms I reach for when building ML solutions."
->
-	<div class="grid gap-4 md:grid-cols-3">
-		{#each skills as category}
-			<div class="space-y-3 rounded-xl border border-base-200 bg-base-100 p-4">
-				<p class="text-xs uppercase tracking-caps text-primary">{category.title}</p>
-				<ul class="space-y-2 text-sm text-base-content">
-					{#each category.skills as skill}
-						<li>{skill}</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
+	<div class="portfolio-results" aria-label="Portfolio view" aria-busy={Boolean(pending)}>
+		{#key view}
+			<PortfolioResult {view} />
+		{/key}
 	</div>
-</PageSection>
+</div>
