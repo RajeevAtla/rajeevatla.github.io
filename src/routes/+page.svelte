@@ -7,7 +7,7 @@
 <section class="mx-auto w-full max-w-5xl px-4 py-16">
 	<div class="space-y-6">
 		<p class="text-s uppercase tracking-eyebrow text-primary">{tagline}</p>
-		<h1 class="text-5xl font-serif text-primary sm:text-5xl">
+		<h1 class="font-serif text-3xl text-primary [overflow-wrap:anywhere] sm:text-5xl">
 			hi, I'm {title.split(' ')[0]}. i turn research ideas into production ML systems.
 		</h1>
 		<p class="max-w-2xl text-base text-base-content leading-relaxed">
@@ -15,7 +15,7 @@
 		</p>
 		<div class="flex flex-wrap gap-3">
 			{#each socials as social}
-				<a class="btn btn-outline btn-sm btn-primary" href={social.href} target="_blank" rel="noopener">{social.title}</a>
+				<a class="btn btn-outline btn-sm btn-primary min-h-[44px] min-w-[44px]" href={social.href} target="_blank" rel="noopener">{social.title}</a>
 			{/each}
 		</div>
 	</div>

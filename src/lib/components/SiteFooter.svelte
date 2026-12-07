@@ -10,12 +10,12 @@
 		<div>
 			<p class="font-semibold text-base-content">{title}</p>
 			<p>&copy; {year} {title}</p>
-			<a class="link" href={`mailto:${email}`}>{email}</a>
+			<a class="link inline-flex min-h-[44px] min-w-[44px] items-center" href={`mailto:${email}`}>{email}</a>
 		</div>
 		<ul class="flex flex-wrap gap-3">
 			{#each socials as social}
 				<li>
-					<a class="link" href={social.href} rel="noopener" target="_blank">{social.title}</a>
+					<a class="link inline-flex min-h-[44px] min-w-[44px] items-center" href={social.href} rel="noopener" target="_blank">{social.title}</a>
 				</li>
 			{/each}
 		</ul>

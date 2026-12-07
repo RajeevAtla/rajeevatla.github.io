@@ -19,10 +19,9 @@
 
 <button
 	type="button"
-	class="btn btn-ghost btn-sm gap-2"
+	class="btn btn-ghost btn-sm min-h-[44px] min-w-[44px] gap-2 motion-reduce:transition-none"
 	on:click={toggleTheme}
-	aria-pressed={effectiveTheme === 'rajevdark'}
-	title={label}
+	aria-label={label}
 >
 	<span aria-hidden="true" class="inline-flex h-4 w-4 items-center justify-center">
 		{#if effectiveTheme === 'rajevdark'}
@@ -40,19 +39,4 @@
 		{/if}
 	</span>
 	<span>{effectiveTheme === 'rajevdark' ? 'Light' : 'Dark'}</span>
-	<span class="sr-only">{label}</span>
 </button>
-
-<style>
-	.sr-only {
-		position: absolute;
-		width: 2px;
-		height: 2px;
-		padding: 0;
-		margin: -1px;
-		overflow: hidden;
-		clip: rect(0, 0, 0, 0);
-		white-space: nowrap;
-		border: 0;
-	}
-</style>
