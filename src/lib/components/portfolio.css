@@ -1,0 +1,194 @@
+.portfolio {
+	color-scheme: light;
+	--paper: #eceef3;
+	--panel: #fafbfe;
+	--ink: #192133;
+	--accent: #214b81;
+	--rule: #7a8293;
+	min-height: 100svh;
+	padding: 0 max(1.25rem, calc((100% - 52rem) / 2)) 4rem;
+	background: var(--paper);
+	color: var(--ink);
+	font:
+		400 0.875rem/1.55 system-ui,
+		sans-serif;
+	transition:
+		background-color 0.24s ease,
+		color 0.24s ease;
+}
+.portfolio[data-palette="1"] {
+	--paper: #e8efe9;
+	--panel: #f8fcf8;
+	--accent: #254f40;
+}
+.portfolio[data-palette="2"] {
+	--paper: #f1ebf2;
+	--panel: #fdf9ff;
+	--accent: #633974;
+}
+.portfolio[data-palette="3"] {
+	--paper: #f3ece4;
+	--panel: #fffbf5;
+	--accent: #7a4220;
+}
+.portfolio :is(h1, h2, h3) {
+	font: inherit;
+	font-weight: 650;
+	line-height: 1.12;
+}
+.portfolio a,
+.portfolio a:hover {
+	color: var(--accent);
+}
+.portfolio :is(a, button, input, select, summary):focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+.portfolio-header,
+.portfolio-header nav,
+.examples,
+.conversation-controls,
+.source-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem 1rem;
+}
+.portfolio-header {
+	justify-content: space-between;
+	padding: 1.25rem 0;
+	border-bottom: 1px solid var(--rule);
+}
+.portfolio-header h1 {
+	font-size: 1rem;
+}
+.portfolio-header a,
+.source-links a {
+	text-transform: capitalize;
+}
+.composer {
+	padding: clamp(1.6rem, 5vw, 3.25rem) 0 0;
+}
+.composer form label {
+	display: block;
+	margin-bottom: 0.65rem;
+	font-weight: 650;
+	font-size: 1.15rem;
+}
+.prompt-row {
+	display: flex;
+	gap: 0.5rem;
+}
+.portfolio :is(input, select, button) {
+	min-height: 44px;
+	border: 1px solid var(--rule);
+	border-radius: 0.45rem;
+	padding: 0.35rem 0.65rem;
+	background: var(--panel);
+	color: var(--ink);
+	font: inherit;
+}
+.portfolio input {
+	width: 100%;
+	min-width: 0;
+}
+.portfolio input::placeholder {
+	color: #495467;
+}
+.portfolio button {
+	cursor: pointer;
+}
+.portfolio button:hover {
+	border-color: var(--accent);
+	color: var(--accent);
+}
+.portfolio .submit,
+.portfolio .submit:hover {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: white;
+}
+.portfolio .submit:disabled {
+	opacity: 0.65;
+	cursor: default;
+}
+.examples {
+	gap: 0.4rem;
+	margin-top: 0.75rem;
+}
+.examples button,
+.conversation-controls {
+	font-size: 0.75rem;
+}
+.conversation-controls {
+	margin-top: 0.4rem;
+}
+.conversation-controls button {
+	border-color: transparent;
+	background: transparent;
+	padding-inline: 0;
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+.portfolio-status {
+	min-height: 1.55em;
+	margin-bottom: 0.5rem;
+}
+.portfolio-section {
+	padding: 1.3rem 0;
+	border-top: 1px solid var(--rule);
+}
+.portfolio-section h2 {
+	font-size: 1.4rem;
+	margin-bottom: 0.55rem;
+}
+.profile h2 {
+	font-size: clamp(1.9rem, 6.5vw, 4rem);
+	letter-spacing: -0.035em;
+	max-width: 17ch;
+}
+.portfolio-section p {
+	max-width: 68ch;
+}
+.portfolio-section details,
+.skill-groups article {
+	padding: 0.7rem 0.8rem;
+	margin-top: 0.55rem;
+	border-radius: 0.65rem;
+	background: var(--panel);
+	transition: background-color 0.24s ease;
+}
+.portfolio-section summary {
+	cursor: pointer;
+	padding: 0.2rem 0;
+}
+.portfolio-section summary small {
+	display: block;
+	margin-top: 0.2rem;
+}
+.portfolio-section details p {
+	margin-top: 0.5rem;
+}
+.skill-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+.skill-groups {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+	gap: 0.55rem;
+}
+.skill-groups h3 {
+	margin-bottom: 0.25rem;
+}
+.source-links {
+	margin-top: 0.5rem;
+}
+@media (prefers-reduced-motion: reduce) {
+	.portfolio,
+	.portfolio * {
+		transition: none !important;
+	}
+}
