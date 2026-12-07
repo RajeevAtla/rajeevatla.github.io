@@ -9,9 +9,7 @@ let preference: Theme | undefined;
 const readPreference = (): Theme | undefined => {
 	try {
 		const stored = localStorage.getItem(storageKey);
-		return stored === "rajevlight" || stored === "rajevdark"
-			? stored
-			: undefined;
+		return stored === "rajevlight" || stored === "rajevdark" ? stored : undefined;
 	} catch {
 		return undefined;
 	}
@@ -25,8 +23,7 @@ export const initializeTheme = () => {
 
 	const unsubscribe = themeStore.subscribe((value) => {
 		document.documentElement.dataset.theme = value;
-		document.documentElement.style.colorScheme =
-			value === "rajevdark" ? "dark" : "light";
+		document.documentElement.style.colorScheme = value === "rajevdark" ? "dark" : "light";
 	});
 	const onSystemChange = (event: MediaQueryListEvent) => {
 		if (!preference) {

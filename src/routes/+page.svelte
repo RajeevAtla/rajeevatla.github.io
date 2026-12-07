@@ -8,14 +8,19 @@
 	<div class="space-y-6">
 		<p class="text-s uppercase tracking-eyebrow text-primary">{tagline}</p>
 		<h1 class="font-serif text-3xl text-primary [overflow-wrap:anywhere] sm:text-5xl">
-			hi, I'm {title.split(' ')[0]}. i turn research ideas into production ML systems.
+			hi, I'm {title.split(" ")[0]}. i turn research ideas into production ML systems.
 		</h1>
 		<p class="max-w-2xl text-base text-base-content leading-relaxed">
 			{description}
 		</p>
 		<div class="flex flex-wrap gap-3">
 			{#each socials as social}
-				<a class="btn btn-outline btn-sm btn-primary min-h-[44px] min-w-[44px]" href={social.href} target="_blank" rel="noopener">{social.title}</a>
+				<a
+					class="btn btn-outline btn-sm btn-primary min-h-[44px] min-w-[44px]"
+					href={social.href}
+					target="_blank"
+					rel="noopener">{social.title}</a
+				>
 			{/each}
 		</div>
 	</div>
@@ -29,16 +34,22 @@
 	<ul class="space-y-4 text-sm text-base-content">
 		<li class="rounded-xl border border-base-200 bg-base-100 p-4">
 			<p class="text-s uppercase tracking-caps text-primary">2025 - Present</p>
-			<p class="font-semibold text-base-content">MS in Computer Engineering (Machine Learning specialization)</p>
+			<p class="font-semibold text-base-content">
+				MS in Computer Engineering (Machine Learning specialization)
+			</p>
 			<p class="mt-2">
-				Coursework highlights include Reinforcement Learning, Multimodal AI, and High Performance/Distributed Computing.
+				Coursework highlights include Reinforcement Learning, Multimodal AI, and High
+				Performance/Distributed Computing.
 			</p>
 		</li>
 		<li class="rounded-xl border border-base-200 bg-base-100 p-4">
 			<p class="text-s uppercase tracking-caps text-primary">2021 - 2025</p>
-			<p class="font-semibold text-base-content">BS in Computer Science, Computer Engineering, and Data Science</p>
+			<p class="font-semibold text-base-content">
+				BS in Computer Science, Computer Engineering, and Data Science
+			</p>
 			<p class="mt-2">
-				Eleanor and Samuel Sneath Endowed Scholarship recipient; advanced study in AI, Distributed Deep Learning, and Statistical Learning.
+				Eleanor and Samuel Sneath Endowed Scholarship recipient; advanced study in AI,
+				Distributed Deep Learning, and Statistical Learning.
 			</p>
 		</li>
 	</ul>

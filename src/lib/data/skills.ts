@@ -38,14 +38,7 @@ export const skills: SkillCategory[] = [
 	},
 	{
 		title: "Cloud & DevOps",
-		skills: [
-			"AWS",
-			"Azure",
-			"Vercel",
-			"Docker",
-			"Kubernetes",
-			"GitHub Actions",
-		],
+		skills: ["AWS", "Azure", "Vercel", "Docker", "Kubernetes", "GitHub Actions"],
 	},
 	{
 		title: "Tools & Databases",
