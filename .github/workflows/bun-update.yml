@@ -60,8 +60,11 @@ jobs:
     approve-update:
         needs: [update, check-update]
         runs-on: ubuntu-latest
+        outputs:
+            approved: ${{ steps.review.outputs.approved }}
         steps:
             - name: Approve the tested dependency update
+              id: review
               env:
                   GH_TOKEN: ${{ secrets.BUN_UPDATE_REVIEW_TOKEN }}
                   PR_NUMBER: ${{ needs.update.outputs.pr-number }}
@@ -88,3 +91,27 @@ jobs:
                       -f event=APPROVE \
                       -f commit_id="$TESTED_HEAD" \
                       -f body="Lint, formatting, Svelte checks, and the production build passed." >/dev/null
+                  echo "approved=true" >> "$GITHUB_OUTPUT"
+
+    merge-update:
+        needs: [update, approve-update]
+        if: needs.approve-update.outputs.approved == 'true'
+        runs-on: ubuntu-latest
+        permissions:
+            actions: write
+            contents: write
+            pull-requests: write
+        steps:
+            - name: Merge the approved commit and delete its branch
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  PR_NUMBER: ${{ needs.update.outputs.pr-number }}
+                  TESTED_HEAD: ${{ needs.update.outputs.pr-head }}
+              run: |
+                  gh pr merge "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+                      --squash --match-head-commit "$TESTED_HEAD" --delete-branch
+
+                  # A merge made with GITHUB_TOKEN does not trigger the push workflow.
+                  if [[ "$(gh pr view "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --json state --jq .state)" == MERGED ]]; then
+                      gh workflow run build.yml --repo "$GITHUB_REPOSITORY" --ref main
+                  fi

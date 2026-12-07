@@ -60,7 +60,7 @@ Oxlint checks JavaScript and TypeScript, including Svelte script blocks. Oxfmt f
 
 ## Deployment
 
-The daily dependency workflow opens its pull request with GitHub Actions' own token and runs lint, formatting, Svelte checks, and a production build on the proposed commit. Set `BUN_UPDATE_REVIEW_TOKEN` to a fine-grained token restricted to this repository with Pull requests read/write permission. The workflow uses that separate identity to approve the tested commit. GitHub requires a reviewer other than the PR author. The workflow leaves merging to a maintainer.
+The daily dependency workflow opens its pull request with GitHub Actions' own token and runs lint, formatting, Svelte checks, and a production build on the proposed commit. Set `BUN_UPDATE_REVIEW_TOKEN` to a fine-grained token restricted to this repository with Pull requests read/write permission. The workflow uses that separate identity to approve the tested commit. It then squash-merges that commit, deletes the update branch, and dispatches the deployment workflow.
 
 GitHub Actions (`.github/workflows/build.yml`) runs the type checks and builds the static site.
 The `build/` output is published to GitHub Pages automatically on pushes to `main`.
