@@ -16,7 +16,7 @@
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.5.1",
+		"@sveltejs/kit": "^3.5.2",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^24.19.4",
@@ -26,9 +26,9 @@
 		"svelte": "^5.60.2",
 		"svelte-check": "^4.7.9",
 		"tailwindcss": "^4.3.5",
-		"tsrs": "^7.1.0-rc.1",
+		"tsrs": "^7.1.0-rc.2",
 		"typescript": "^6.0.3",
-		"vite": "^8.4.1"
+		"vite": "^8.4.2"
 	},
 	"dependencies": {
 		"daisyui": "^5.8.3"
