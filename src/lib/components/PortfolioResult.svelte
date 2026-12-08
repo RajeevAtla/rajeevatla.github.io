@@ -55,7 +55,11 @@
 				<article class="project-entry">
 					<h3>{project.title}</h3>
 					<p>{project.description}</p>
-					<a href={project.url}>Source repository</a>
+					<ul class="source-links">
+						{#each project.links as link (link.url)}
+							<li><a href={link.url}>{link.label}</a></li>
+						{/each}
+					</ul>
 				</article>
 			{/each}
 		</section>
