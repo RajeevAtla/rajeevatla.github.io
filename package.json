@@ -16,19 +16,19 @@
 	},
 	"devDependencies": {
 		"@sveltejs/adapter-static": "^4.0.1",
-		"@sveltejs/kit": "^3.5.2",
+		"@sveltejs/kit": "^3.5.3",
 		"@sveltejs/vite-plugin-svelte": "^7.3.3",
 		"@tailwindcss/postcss": "^4.3.5",
 		"@types/node": "^24.19.5",
 		"oxfmt": "^0.81.0",
-		"oxlint": "^1.97.0",
+		"oxlint": "^1.98.0",
 		"postcss": "^8.5.35",
 		"svelte": "^5.61.0",
 		"svelte-check": "^4.8.0",
 		"tailwindcss": "^4.3.5",
 		"tsrs": "^7.1.0-rc.4",
 		"typescript": "^6.0.3",
-		"vite": "^8.4.2"
+		"vite": "^8.4.3"
 	},
 	"dependencies": {
 		"daisyui": "^5.8.3"
