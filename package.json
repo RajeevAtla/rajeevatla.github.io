@@ -23,7 +23,7 @@
 		"oxfmt": "^0.81.0",
 		"oxlint": "^1.100.0",
 		"postcss": "^8.5.35",
-		"svelte": "^5.63.0",
+		"svelte": "^5.64.0",
 		"svelte-check": "^4.8.2",
 		"tailwindcss": "^4.3.5",
 		"tsrs": "^7.1.0",
